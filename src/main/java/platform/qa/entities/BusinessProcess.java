@@ -17,6 +17,7 @@
 package platform.qa.entities;
 
 import java.util.List;
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,10 +27,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-/**
- * Representation of business process with tasks: {@link BusinessProcess.UserTask} {@link
- * BusinessProcess.ServiceTask} {@link BusinessProcess.BusinessRuleTask}
- */
 public class BusinessProcess {
 
   private List<UserTask> userTask;
@@ -37,6 +34,17 @@ public class BusinessProcess {
   private List<BusinessRuleTask> businessRuleTask;
   private String id;
   private String name;
+
+  /** Locale code (e.g. "en", "uk", "az") to translated {@link #name}, optional. */
+  private Map<String, String> translations;
+
+  /**
+   * @param locale locale code to look up, e.g. "uk"
+   * @return translated name for the given locale, falling back to {@link #getName()}
+   */
+  public String getName(String locale) {
+    return LocalizedText.resolve(name, translations, locale);
+  }
 
   @Data
   @NoArgsConstructor
@@ -48,6 +56,17 @@ public class BusinessProcess {
     private String formKey;
     private String formTitle;
     private String assignee;
+
+    /** Locale code (e.g. "en", "uk", "az") to translated {@link #formTitle}, optional. */
+    private Map<String, String> formTitleTranslations;
+
+    /**
+     * @param locale locale code to look up, e.g. "az"
+     * @return translated form title for the given locale, falling back to {@link #getFormTitle()}
+     */
+    public String getFormTitle(String locale) {
+      return LocalizedText.resolve(formTitle, formTitleTranslations, locale);
+    }
   }
 
   @Data
